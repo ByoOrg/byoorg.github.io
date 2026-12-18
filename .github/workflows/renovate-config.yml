@@ -1,0 +1,17 @@
+name: Renovate config
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  renovate-config:
+    name: Renovate config
+    uses: ByoOrg/renovate-config/.github/workflows/validate-renovate-config.yml@main
+    with:
+      # Public repositories must not run pull request code on self-hosted runners.
+      runner: ubuntu-latest
